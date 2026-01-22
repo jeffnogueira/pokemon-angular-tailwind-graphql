@@ -2,16 +2,15 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { PokemonService } from './services/pokemon.service';
 import { Subscription, take } from 'rxjs';
 import { PokemonModel } from './models/pokemon.model';
-import { RouterOutlet } from '@angular/router';
 
-import {} from '@angular/common/http';
 import { CardPokemonComponent } from './components/card-pokemon/card-pokemon.component';
 import { LoadingComponent } from './components/loading/loading.component';
 import { ButtonComponent } from './components/button/button.component';
+import {Tab, Tabs, TabList, TabPanel, TabContent} from '@angular/aria/tabs';
 
 @Component({
     selector: 'app-root',
-    imports: [RouterOutlet, HttpClientModule, CardPokemonComponent, LoadingComponent, ButtonComponent],
+    imports: [CardPokemonComponent, LoadingComponent, ButtonComponent, TabList, Tab, Tabs, TabPanel, TabContent],
     providers: [PokemonService],
     templateUrl: './app.component.html',
     styleUrl: './app.component.scss'

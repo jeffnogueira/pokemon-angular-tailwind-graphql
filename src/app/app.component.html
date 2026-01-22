@@ -1,9 +1,32 @@
-@if (pokemon) {
-  <div class="app-component">
-    <img class="title"
-      src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/International_Pok%C3%A9mon_logo.svg/640px-International_Pok%C3%A9mon_logo.svg.png" >
-      <card-pokemon-component [pokemon]="pokemon"></card-pokemon-component>
-      <button-component class="buttonGeneratePokemon" (onclick)="getPokemon()">Another One</button-component>
-      <loading-component></loading-component>
+
+<div class="app-component">
+  <img class="title"
+    src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/International_Pok%C3%A9mon_logo.svg/640px-International_Pok%C3%A9mon_logo.svg.png" >
+          
+  <div ngTabs class="material-tabs">
+    <div ngTabList selectionMode="follow" selectedTab="apiRest">
+      <div ngTab value="apiRest">API Rest</div>
+      <div ngTab value="graphQl">GraphQL</div>
+      <div class="bottom-border"></div>
     </div>
-  }
+    <div class="sliding-window">
+      <div ngTabPanel [preserveContent]="true" value="apiRest">
+        <ng-template ngTabContent>
+          @if (pokemon) {
+              <card-pokemon-component [pokemon]="pokemon"></card-pokemon-component>
+          }
+        </ng-template>
+      </div>
+      <div ngTabPanel [preserveContent]="true" value="graphQl">
+        <ng-template ngTabContent>
+          @if (pokemon) {
+              <card-pokemon-component [pokemon]="pokemon"></card-pokemon-component>
+          }
+        </ng-template>
+      </div>
+    </div>
+  </div>
+  
+  <button-component class="buttonGeneratePokemon" (onclick)="getPokemon()">Another One</button-component>
+  <loading-component></loading-component>
+</div>
